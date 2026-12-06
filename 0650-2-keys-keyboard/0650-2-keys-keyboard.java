@@ -1,16 +1,15 @@
 class Solution {
     public int minSteps(int n) {
-        int steps=0;
-        for(int d=2; d*d <= n;d++){
-            while(n%d==0){
-                steps+=d;
-                n/=d;
+     int[] dp=new int[n+1];
+     for(int i=2;i<=n;i++){
+        dp[i]=i;
+        for(int j=2;j*j<= i;j++){
+            if(i%j==0){
+                dp[i]=Math.min(dp[i],dp[j]+i/j);
+                dp[i]=Math.min(dp[i],dp[i/j]+j);
             }
         }
-        if(n>1){
-            steps+=n;
-
-        }
-        return steps;
+     }
+  return dp[n];
     }
 }
